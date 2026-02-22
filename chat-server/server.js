@@ -1,8 +1,15 @@
 // server.js
+const http = require('http');
 const { WebSocketServer } = require('ws');
 
 const port = process.env.PORT || 8080;
-const wss = new WebSocketServer({ port });
+
+const server = http.createServer((req, res) => {
+res.writeHead(200, { 'Content-Type': 'text/plain' });
+res.end('WebSocket服务器正在运行');
+});
+
+const wss = new WebSocketServer({ server });
 
 const clients = new Set();
 
@@ -23,4 +30,6 @@ clients.delete(ws);
 });
 });
 
-console.log(`WebSocket server running on port ${port}`);
+server.listen(port, () => {
+控制台.日志(`服务器正在端口${port}`);
+});
